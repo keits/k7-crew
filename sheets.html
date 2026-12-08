@@ -18,8 +18,8 @@
   --ink:#050805; --bg:#0c110c; --panel:#111a12; --panel2:#16221a;
   --line:#2b3d2e; --line2:#3d5342;
   --gold:#c9a84c; --goldlit:#e3d48e; --golddim:#8a7440;
-  --steel:#93a396; --txt:#eef3ea; --dim:#8fa095; --dim2:#63735f;
-  --alert:#c4472f; --warn:#d08a2e; --ok:#6fa96b; --blue:#3b82f6;
+  --steel:#93a396; --txt:#eef3ea; --dim:#8fa095; --dim2:#6b7d6e;
+  --alert:#d9534f; --warn:#e09435; --ok:#6fa96b; --blue:#60a5fa; --s7:#a78bfa;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -32,6 +32,7 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 button,input,a{font-family:inherit}
+mark{background:rgba(201,168,76,.32);color:var(--goldlit);padding:0 2px;border-radius:3px}
 
 /* ---------- 通行鎖 ---------- */
 #lock{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
@@ -49,165 +50,15 @@ button,input,a{font-family:inherit}
 .lerr{min-height:22px;color:var(--alert);font-size:13px;margin-top:10px}
 .lremember{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--dim);margin-top:10px;cursor:pointer}
 
-/* ---------- 主控台 ---------- */
-header{
-  position:sticky;top:0;z-index:30;background:rgba(12,17,12,.92);backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);padding:10px 16px;
-}
-.hrow{display:flex;align-items:center;justify-content:space-between;max-width:960px;margin:0 auto}
-.hleft{display:flex;align-items:center;gap:12px}
-.hlogo{width:36px;height:auto}
-.htitle .t1{font-size:17px;font-weight:700;color:var(--gold);letter-spacing:1px;line-height:1.2}
-.htitle .t2{font-size:11px;color:var(--steel);letter-spacing:1.5px;font-weight:600}
-.hnav{display:flex;gap:8px}
-.nav-link{
-  display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:8px;
-  font-size:13px;text-decoration:none;font-weight:600;
-  background:var(--panel2);color:var(--txt);border:1px solid var(--line2);
-  transition:all .15s ease;
-}
-.nav-link:hover{border-color:var(--gold);color:var(--gold)}
-
-main{max-width:960px;margin:0 auto;padding:16px;padding-bottom:60px}
-
-/* ---------- 置頂雙巨鈕 ---------- */
-.spotlight-sect{margin-bottom:24px}
-.sect-title{
-  display:flex;align-items:center;justify-content:space-between;
-  font-size:13px;font-weight:700;letter-spacing:1.5px;color:var(--gold);
-  margin-bottom:12px;padding-left:4px;border-left:3px solid var(--gold);
-}
-.sect-title .extra{font-size:12px;color:var(--dim);font-weight:normal}
-.spotlight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-.spot-card{
-  background:linear-gradient(160deg,#16241a 0%,#0f1711 100%);
-  border:1.5px solid var(--line2);border-radius:14px;padding:18px;
-  position:relative;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.35);
-  transition:transform .15s ease,border-color .15s ease;
-}
-.spot-card:hover{border-color:var(--gold);transform:translateY(-2px)}
-.spot-card.tomorrow{border-color:var(--gold);background:linear-gradient(160deg,#1a2818 0%,#111c12 100%)}
-.spot-card.tomorrow::after{
-  content:'';position:absolute;top:0;right:0;width:120px;height:120px;
-  background:radial-gradient(circle,rgba(201,168,76,.15) 0%,transparent 70%);pointer-events:none;
-}
-.spot-badge{
-  display:inline-block;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700;
-  letter-spacing:1px;margin-bottom:10px;text-transform:uppercase;
-}
-.badge-tomorrow{background:#c9a84c;color:#050805}
-.badge-today{background:#3b82f6;color:#ffffff}
-.badge-note{background:rgba(208,138,46,.25);color:#d08a2e;border:1px solid #d08a2e}
-.spot-date-row{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
-.spot-date{font-size:28px;font-weight:800;color:var(--txt);letter-spacing:1px}
-.spot-weekday{font-size:15px;color:var(--steel);font-weight:600;margin-left:6px}
-.spot-meta{
-  display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;font-size:13px;color:var(--dim);
-}
-.meta-chip{
-  background:rgba(255,255,255,.05);padding:3px 8px;border-radius:6px;border:1px solid var(--line);
-  display:inline-flex;align-items:center;gap:4px;
-}
-.meta-chip.highlight{color:var(--goldlit);border-color:rgba(201,168,76,.4);background:rgba(201,168,76,.1)}
-.spot-sites{font-size:12px;color:var(--dim2);margin-bottom:16px;line-height:1.4;min-height:34px}
-.spot-actions{display:flex;gap:8px}
-.btn-open-main{
-  flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  background:linear-gradient(180deg,#c9a84c 0%,#8a7440 100%);color:#050805;
-  padding:12px;border-radius:9px;font-size:14px;font-weight:700;text-decoration:none;
-  cursor:pointer;border:none;transition:opacity .15s;
-}
-.btn-open-main:hover{opacity:.92}
-.btn-copy-main{
-  padding:12px 14px;background:var(--panel2);color:var(--txt);
-  border:1px solid var(--line2);border-radius:9px;font-size:13px;font-weight:600;
-  cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
-  transition:all .15s;
-}
-.btn-copy-main:hover{border-color:var(--gold);color:var(--gold)}
-
-/* ---------- 搜尋與篩選 ---------- */
-.filter-bar{
-  background:var(--panel);border:1px solid var(--line);border-radius:12px;
-  padding:12px 14px;margin-bottom:20px;display:flex;flex-direction:column;gap:12px;
-}
-.search-box{position:relative}
-.search-input{
-  width:100%;padding:10px 14px;padding-left:36px;font-size:14px;
-  background:var(--panel2);border:1px solid var(--line2);border-radius:8px;
-  color:var(--txt);outline:none;
-}
-.search-input:focus{border-color:var(--gold)}
-.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--steel);pointer-events:none}
-.month-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-.month-tabs::-webkit-scrollbar{display:none}
-.month-btn{
-  background:var(--panel2);border:1px solid var(--line2);color:var(--dim);
-  padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;
-  white-space:nowrap;transition:all .12s;
-}
-.month-btn.active{background:var(--gold);color:#050805;border-color:var(--gold);font-weight:700}
-
-/* ---------- 歷史與清單區 ---------- */
-.sheet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.sheet-card{
-  background:var(--panel);border:1px solid var(--line);border-radius:12px;
-  padding:14px;display:flex;flex-direction:column;justify-content:space-between;
-  transition:border-color .12s ease;position:relative;
-}
-.sheet-card:hover{border-color:var(--line2)}
-.card-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
-.card-date-wrap{display:flex;align-items:baseline;gap:6px}
-.card-date{font-size:20px;font-weight:700;color:var(--txt)}
-.card-wd{font-size:13px;color:var(--steel)}
-.card-badges{display:flex;gap:4px}
-.badge-sub{font-size:10px;padding:2px 6px;border-radius:4px;font-weight:600}
-.badge-typhoon{background:rgba(208,138,46,.2);color:#e09435;border:1px solid #d08a2e}
-.card-stat{display:flex;gap:6px;font-size:12px;color:var(--dim);margin-bottom:8px}
-.stat-pill{background:rgba(255,255,255,.04);padding:2px 6px;border-radius:4px}
-.card-sites{
-  font-size:12px;color:var(--dim2);line-height:1.4;margin-bottom:14px;
-  overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:34px;
-}
-.card-actions{display:flex;gap:6px}
-.btn-card-open{
-  flex:1;padding:8px 10px;border-radius:7px;font-size:13px;font-weight:600;
-  background:var(--panel2);color:var(--txt);border:1px solid var(--line2);
-  text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;
-  transition:all .12s;
-}
-.btn-card-open:hover{border-color:var(--gold);color:var(--gold)}
-.btn-card-copy{
-  padding:8px 10px;border-radius:7px;font-size:12px;font-weight:600;
-  background:rgba(255,255,255,.04);color:var(--dim);border:1px solid var(--line);
-  cursor:pointer;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;
-  transition:all .12s;
-}
-.btn-card-copy:hover{color:var(--txt);border-color:var(--line2)}
-
-/* ---------- 複製 Toast ---------- */
-#toast{
-  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);
-  background:rgba(17,26,18,.96);border:1px solid var(--gold);color:var(--goldlit);
-  padding:10px 20px;border-radius:30px;font-size:14px;font-weight:600;
-  box-shadow:0 8px 24px rgba(0,0,0,.6);z-index:999;
-  display:flex;align-items:center;gap:8px;pointer-events:none;opacity:0;
-  transition:transform .2s ease,opacity .2s ease;
-}
-#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
-
-.empty-state{grid-column:1/-1;padding:48px 16px;text-align:center;color:var(--steel)}
-footer{text-align:center;font-size:12px;color:var(--dim2);margin-top:36px;line-height:1.6}
-.logout-btn{background:none;border:none;color:var(--steel);cursor:pointer;text-decoration:underline;padding:4px}
-
-/* ---------- 頂部三大主導航標籤 (手機優先) ---------- */
+/* ---------- 頂部三大主導航標籤 (唯一 Sticky，含 iPhone 安全區) ---------- */
 .main-tabs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
-  padding: 8px 12px;
-  background: #111a12;
-  border-bottom: 1.5px solid #2b3d2e;
+  padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+  background: rgba(17,26,18,.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1.5px solid var(--line);
   position: sticky;
   top: 0;
   z-index: 40;
@@ -222,67 +73,286 @@ footer{text-align:center;font-size:12px;color:var(--dim2);margin-top:36px;line-h
   font-weight: 700;
   border-radius: 8px;
   text-decoration: none;
-  background: #16221a;
-  color: #93a396;
-  border: 1px solid #3d5342;
+  background: var(--panel2);
+  color: var(--steel);
+  border: 1px solid var(--line2);
   transition: all .15s;
 }
 .tab-item:active { transform: scale(.97); }
 .tab-item.active {
   background: #263a2c;
-  color: #eef3ea;
-  border-color: #c9a84c;
+  color: var(--txt);
+  border-color: var(--gold);
   box-shadow: 0 0 8px rgba(201,168,76,.2);
 }
 .tab-item.gold-tab {
   background: linear-gradient(180deg, rgba(201,168,76,.3) 0%, rgba(138,116,64,.2) 100%);
-  color: #e3d48e;
-  border-color: #c9a84c;
+  color: var(--goldlit);
+  border-color: var(--gold);
   box-shadow: 0 2px 10px rgba(201,168,76,.25);
 }
 
-/* ---------- 首頁今日下班收單 Banner ---------- */
-.quick-passbook-banner {
-  background: radial-gradient(ellipse at 50% 0%, #1a2a1e 0%, #111a12 100%);
-  border: 1.5px solid #c9a84c;
-  border-radius: 12px;
-  margin: 12px;
-  padding: 12px 14px;
-  box-shadow: 0 4px 16px rgba(0,0,0,.5);
+/* ---------- 精簡品牌標頭 (非 Sticky，不搶視窗高度) ---------- */
+header{
+  background:rgba(12,17,12,.7);
+  border-bottom:1px solid var(--line);padding:10px 16px;
 }
-.qpb-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
-.qpb-title { font-size: 14.5px; font-weight: 800; color: #e3d48e; display: flex; align-items: center; gap: 6px; }
-.qpb-open-btn {
-  font-size: 12px;
-  font-weight: 700;
-  color: #0c110c;
-  background: linear-gradient(180deg, #c9a84c 0%, #8a7440 100%);
-  padding: 5px 10px;
-  border-radius: 6px;
-  text-decoration: none;
-}
-.qpb-hint { font-size: 11.5px; color: #93a396; margin-bottom: 10px; line-height: 1.4; }
-.qpb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 6px; }
-.qpb-card {
-  background: #16221a;
-  border: 1px solid #3d5342;
-  border-radius: 8px;
-  padding: 8px 10px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  cursor: pointer;
-  transition: all .12s;
-  user-select: none;
-}
-.qpb-card.saved { background: rgba(208,138,46,.18); border-color: #d08a2e; }
-.qpb-card.noslip { background: rgba(196,71,47,.22); border-color: #c4472f; }
-.qpb-cname { font-size: 13.5px; font-weight: 700; color: #eef3ea; }
-.qpb-badge { font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
-.badge-paid { background: #6fa96b; color: #050805; }
-.badge-saved { background: #d08a2e; color: #050805; }
-.badge-noslip { background: #c4472f; color: #fff; }
+.hrow{display:flex;align-items:center;justify-content:space-between;max-width:960px;margin:0 auto}
+.hleft{display:flex;align-items:center;gap:10px}
+.hlogo{width:32px;height:auto}
+.htitle .t1{font-size:16px;font-weight:700;color:var(--gold);letter-spacing:1px;line-height:1.2}
+.htitle .t2{font-size:11px;color:var(--steel);letter-spacing:1.2px;font-weight:600}
+.hright-hint{font-size:11.5px;color:var(--dim);background:var(--panel2);padding:4px 9px;border-radius:6px;border:1px solid var(--line)}
 
+main{max-width:960px;margin:0 auto;padding:16px;padding-bottom:68px}
+
+/* ---------- 置頂雙巨鈕 ---------- */
+.spotlight-sect{margin-bottom:20px}
+.spotlight-sect.collapsed{display:none}
+.sect-title{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:13px;font-weight:700;letter-spacing:1.2px;color:var(--gold);
+  margin-bottom:10px;padding-left:6px;border-left:3px solid var(--gold);
+}
+.sect-title .extra{font-size:12px;color:var(--dim);font-weight:normal}
+.spotlight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.spot-card{
+  background:linear-gradient(160deg,#16241a 0%,#0f1711 100%);
+  border:1.5px solid var(--line2);border-radius:14px;padding:16px;
+  position:relative;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.35);
+  transition:transform .15s ease,border-color .15s ease;
+  cursor:pointer;
+}
+.spot-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.spot-card.tomorrow{border-color:var(--gold);background:linear-gradient(160deg,#1a2818 0%,#111c12 100%)}
+.spot-badge{
+  display:inline-block;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700;
+  letter-spacing:.8px;
+}
+.badge-tomorrow{background:var(--gold);color:#050805}
+.badge-today{background:#3b82f6;color:#fff}
+.badge-note{background:rgba(208,138,46,.25);color:#e09435;border:1px solid #d08a2e}
+.spot-date-row{display:flex;align-items:baseline;justify-content:space-between;margin:6px 0 8px}
+.spot-date{font-size:26px;font-weight:800;color:var(--txt);letter-spacing:1px}
+.spot-weekday{font-size:14px;color:var(--steel);font-weight:600;margin-left:6px}
+.spot-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;font-size:12.5px;color:var(--dim)}
+.meta-chip{
+  background:rgba(255,255,255,.05);padding:3px 8px;border-radius:6px;border:1px solid var(--line);
+  display:inline-flex;align-items:center;gap:4px;
+}
+.meta-chip.highlight{color:var(--goldlit);border-color:rgba(201,168,76,.4);background:rgba(201,168,76,.1)}
+.spot-actions{display:flex;gap:8px;margin-top:12px}
+.btn-open-main{
+  flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  background:linear-gradient(180deg,#c9a84c 0%,#8a7440 100%);color:#050805;
+  padding:10px 12px;border-radius:9px;font-size:13.5px;font-weight:700;text-decoration:none;
+  cursor:pointer;border:none;transition:opacity .15s;
+}
+.btn-open-main:hover{opacity:.92}
+.btn-open-main.disabled,.btn-card-open.disabled,.btn-card-copy.disabled{
+  opacity:.4;pointer-events:none;cursor:not-allowed;
+}
+.btn-copy-main{
+  padding:10px 12px;background:var(--panel2);color:var(--txt);
+  border:1px solid var(--line2);border-radius:9px;font-size:13px;font-weight:600;
+  cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  transition:all .15s;
+}
+.btn-copy-main:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ---------- 搜尋與篩選 ---------- */
+.filter-bar{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:12px 14px;margin-bottom:16px;display:flex;flex-direction:column;gap:10px;
+}
+.search-box{position:relative}
+.search-input{
+  width:100%;padding:10px 38px 10px 36px;font-size:14px;
+  background:var(--panel2);border:1px solid var(--line2);border-radius:8px;
+  color:var(--txt);outline:none;
+}
+.search-input:focus{border-color:var(--gold)}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--steel);pointer-events:none}
+.search-clear{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  width:26px;height:26px;border-radius:50%;border:none;
+  background:rgba(255,255,255,.1);color:var(--txt);cursor:pointer;
+  display:none;align-items:center;justify-content:center;font-size:13px;
+}
+.search-clear.show{display:flex}
+.search-clear:hover{background:rgba(201,168,76,.3);color:var(--goldlit)}
+
+.month-tabs,.quick-filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.month-tabs::-webkit-scrollbar,.quick-filters::-webkit-scrollbar{display:none}
+.month-btn,.qf-btn{
+  background:var(--panel2);border:1px solid var(--line2);color:var(--dim);
+  padding:5px 11px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;
+  white-space:nowrap;transition:all .12s;
+}
+.month-btn.active{background:var(--gold);color:#050805;border-color:var(--gold);font-weight:700}
+.qf-btn.active{background:rgba(96,165,250,.18);color:var(--blue);border-color:var(--blue)}
+
+/* ---------- 搜尋摘要條 ---------- */
+.search-summary{
+  background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.35);
+  border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:13px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;
+}
+.search-summary b{color:var(--goldlit)}
+.sum-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sum-pill{
+  background:rgba(0,0,0,.35);border:1px solid var(--line2);padding:2px 8px;
+  border-radius:12px;font-size:11.5px;color:var(--txt);cursor:pointer;
+}
+.sum-pill:hover{border-color:var(--gold);color:var(--goldlit)}
+
+/* ---------- 卡片與可點工地標籤 ---------- */
+.sheet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.sheet-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:14px;display:flex;flex-direction:column;justify-content:space-between;
+  transition:border-color .12s ease,transform .12s ease;position:relative;cursor:pointer;
+}
+.sheet-card:hover{border-color:var(--golddim);transform:translateY(-1px)}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;margin-bottom:8px}
+.card-date-wrap{display:flex;align-items:baseline;gap:6px}
+.card-date{font-size:20px;font-weight:700;color:var(--txt)}
+.card-wd{font-size:13px;color:var(--steel)}
+.card-badges{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.badge-sub{font-size:10.5px;padding:2px 6px;border-radius:4px;font-weight:600;white-space:nowrap}
+.badge-typhoon{background:rgba(208,138,46,.2);color:var(--warn);border:1px solid var(--warn)}
+.badge-sign{background:rgba(111,169,107,.16);color:var(--ok);border:1px solid rgba(111,169,107,.45)}
+.badge-live{background:rgba(96,165,250,.15);color:var(--blue);border:1px solid rgba(96,165,250,.4)}
+.badge-mismatch{background:rgba(217,83,79,.18);color:#fca5a5;border:1px solid rgba(217,83,79,.5)}
+
+.card-stat{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--dim);margin-bottom:8px}
+.stat-pill{background:rgba(255,255,255,.04);padding:2px 7px;border-radius:4px}
+
+.site-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.site-chip{
+  background:var(--panel2);border:1px solid var(--line2);color:var(--txt);
+  font-size:12px;padding:3px 8px;border-radius:6px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;transition:all .12s;
+}
+.site-chip:hover{border-color:var(--gold);color:var(--goldlit)}
+.site-chip.hit{border-color:var(--gold);background:rgba(201,168,76,.16);color:var(--goldlit);font-weight:600}
+.site-chip .cnt{font-size:10.5px;color:var(--steel)}
+
+.match-preview{
+  background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.38);
+  border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12.5px;line-height:1.45;
+}
+.mp-row{margin-bottom:4px}
+.mp-row:last-child{margin-bottom:0}
+.mp-site{font-weight:700;color:var(--goldlit)}
+.mp-ppl{color:var(--txt);margin-left:4px}
+
+.card-actions{display:flex;gap:6px;margin-top:4px}
+.btn-card-people{
+  padding:8px 10px;border-radius:7px;font-size:12.5px;font-weight:700;
+  background:rgba(201,168,76,.16);color:var(--goldlit);border:1px solid rgba(201,168,76,.45);
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
+  transition:all .12s;
+}
+.btn-card-people:hover{background:rgba(201,168,76,.28)}
+.btn-card-open{
+  flex:1;padding:8px 8px;border-radius:7px;font-size:12.5px;font-weight:600;
+  background:var(--panel2);color:var(--txt);border:1px solid var(--line2);
+  text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  transition:all .12s;
+}
+.btn-card-open:hover{border-color:var(--gold);color:var(--gold)}
+.btn-card-copy{
+  padding:8px 9px;border-radius:7px;font-size:12px;font-weight:600;
+  background:rgba(255,255,255,.04);color:var(--dim);border:1px solid var(--line);
+  cursor:pointer;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;
+  transition:all .12s;
+}
+.btn-card-copy:hover{color:var(--txt);border-color:var(--line2)}
+
+/* ---------- 出勤人員抽屜 (手機底部滑出 / 電腦右側滑出) ---------- */
+.drawer-backdrop{
+  position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.68);
+  backdrop-filter:blur(3px);opacity:0;transition:opacity .2s ease;
+}
+.drawer-backdrop.open{opacity:1}
+.drawer{
+  position:fixed;z-index:90;background:#0e1510;border-top:1.5px solid var(--gold);
+  left:0;right:0;bottom:0;max-height:86vh;border-radius:18px 18px 0 0;
+  display:flex;flex-direction:column;box-shadow:0 -12px 40px rgba(0,0,0,.7);
+  transform:translateY(100%);transition:transform .22s ease;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.drawer.open{transform:translateY(0)}
+@media (min-width:720px){
+  .drawer{
+    top:0;bottom:0;left:auto;right:0;width:460px;max-width:92vw;max-height:100vh;
+    border-radius:16px 0 0 16px;border-top:none;border-left:1.5px solid var(--gold);
+    transform:translateX(100%);
+  }
+  .drawer.open{transform:translateX(0)}
+}
+.drawer-head{
+  padding:14px 16px;border-bottom:1px solid var(--line);
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+}
+.drawer-title{font-size:20px;font-weight:800;color:var(--txt);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.drawer-sub{font-size:12px;color:var(--steel);margin-top:4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.drawer-close{
+  background:var(--panel2);border:1px solid var(--line2);color:var(--txt);
+  width:34px;height:34px;border-radius:9px;cursor:pointer;font-size:16px;flex-shrink:0;
+}
+.drawer-close:hover{border-color:var(--gold);color:var(--gold)}
+.drawer-body{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.d-site-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 12px;
+}
+.d-site-card.focused{
+  border:1.5px solid var(--gold);background:linear-gradient(180deg,rgba(201,168,76,.12) 0%,var(--panel) 100%);
+}
+.d-site-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:8px}
+.d-site-name{font-size:15px;font-weight:700;color:var(--goldlit)}
+.d-site-cnt{font-size:12px;color:var(--steel);background:var(--panel2);padding:2px 8px;border-radius:10px;border:1px solid var(--line)}
+.d-people{display:flex;flex-wrap:wrap;gap:6px}
+.p-pill{
+  background:var(--panel2);border:1px solid var(--line2);color:var(--txt);
+  padding:4px 9px;border-radius:8px;font-size:13px;font-weight:600;
+  display:inline-flex;align-items:center;gap:5px;
+}
+.p-pill.hit{border-color:var(--gold);background:rgba(201,168,76,.18)}
+.p-tag{font-size:10.5px;padding:1px 5px;border-radius:4px;font-weight:700}
+.tag-s7{background:rgba(167,139,250,.22);color:#ddd6fe;border:1px solid rgba(167,139,250,.5)}
+.tag-half{background:rgba(224,148,53,.22);color:#fdba74;border:1px solid rgba(224,148,53,.55)}
+.tag-abs{background:rgba(217,83,79,.22);color:#fca5a5;border:1px solid rgba(217,83,79,.55)}
+.drawer-empty{text-align:center;padding:32px 16px;color:var(--steel);font-size:14px}
+.drawer-foot{
+  padding:12px 16px;border-top:1px solid var(--line);background:#0c120e;
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+}
+.drawer-foot .btn-full{grid-column:1/-1}
+.d-btn{
+  padding:10px 12px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;
+  border:1px solid var(--line2);background:var(--panel2);color:var(--txt);
+  text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+}
+.d-btn:hover{border-color:var(--gold);color:var(--goldlit)}
+.d-btn.primary{background:linear-gradient(180deg,#c9a84c 0%,#8a7440 100%);color:#050805;border:none}
+.d-btn.disabled{opacity:.4;pointer-events:none;cursor:not-allowed}
+
+/* ---------- Toast & Footer ---------- */
+#toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);
+  background:rgba(17,26,18,.96);border:1px solid var(--gold);color:var(--goldlit);
+  padding:10px 20px;border-radius:30px;font-size:14px;font-weight:600;
+  box-shadow:0 8px 24px rgba(0,0,0,.6);z-index:999;
+  display:flex;align-items:center;gap:8px;pointer-events:none;opacity:0;
+  transition:transform .2s ease,opacity .2s ease;
+}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+.empty-state{grid-column:1/-1;padding:48px 16px;text-align:center;color:var(--steel)}
+footer{text-align:center;font-size:12px;color:var(--dim2);margin-top:36px;line-height:1.6}
+.logout-btn{background:none;border:none;color:var(--steel);cursor:pointer;text-decoration:underline;padding:4px}
 </style>
 </head>
 <body>
@@ -293,7 +363,7 @@ footer{text-align:center;font-size:12px;color:var(--dim2);margin-top:36px;line-h
     <img src="assets/logo_320.png" alt="可樂工程行">
     <div class="lh">派工控制台</div>
     <div class="ls">DISPATCH CONSOLE</div>
-    <input id="pw" type="password" inputmode="text" autocomplete="current-password" placeholder="請輸入通行碼">
+    <input id="pw" type="password" inputmode="text" autocomplete="current-password" aria-label="通行碼輸入" placeholder="請輸入通行碼">
     <button id="gobtn">進 入</button>
     <div class="lerr" id="lerr"></div>
     <label class="lremember"><input type="checkbox" id="remember" checked> 記住這台裝置</label>
@@ -302,12 +372,11 @@ footer{text-align:center;font-size:12px;color:var(--dim2);margin-top:36px;line-h
 
 <!-- 主控制台畫面 -->
 <div id="app" hidden>
-    <!-- 頂部三大主導航標籤 (手機優先) -->
-    <nav class="main-tabs">
-      <a href="index.html" class="tab-item">🎖️ 出工指揮</a>
-      <a href="sheets.html" class="tab-item active">📝 派工表</a>
-      <a href="passbook.html" class="tab-item gold-tab">📒 存領薪</a>
-    </nav>
+  <nav class="main-tabs">
+    <a href="index.html" class="tab-item">🎖️ 出工指揮</a>
+    <a href="sheets.html" class="tab-item active">📝 派工表</a>
+    <a href="passbook.html" class="tab-item gold-tab">📒 存領薪</a>
+  </nav>
 
   <header>
     <div class="hrow">
@@ -315,19 +384,16 @@ footer{text-align:center;font-size:12px;color:var(--dim2);margin-top:36px;line-h
         <img class="hlogo" src="assets/logo_160.png" alt="">
         <div class="htitle">
           <div class="t1">可樂工程行</div>
-          <div class="t2">手動派工連結控制台</div>
+          <div class="t2">派工與當日出勤速查</div>
         </div>
       </div>
-      <div class="hnav">
-        <a class="nav-link" href="index.html">🎖️ 出工指揮台</a>
-        <a class="nav-link" href="passbook.html" style="color:var(--goldlit);border-color:var(--golddim)">📒 存領薪</a>
-      </div>
+      <div class="hright-hint">點卡片或工地看人員</div>
     </div>
   </header>
 
   <main>
     <!-- 置頂雙巨鈕（明日／今日） -->
-    <section class="spotlight-sect">
+    <section class="spotlight-sect" id="spotlightSect">
       <div class="sect-title">
         <span>🔥 快速派工通道 · 優先處理</span>
         <span class="extra" id="spotlightCount">—</span>
@@ -335,14 +401,19 @@ footer{text-align:center;font-size:12px;color:var(--dim2);margin-top:36px;line-h
       <div class="spotlight-grid" id="spotlightGrid"></div>
     </section>
 
-    <!-- 搜尋與月份篩選 -->
+    <!-- 搜尋與篩選 -->
     <div class="filter-bar">
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input class="search-input" id="searchInput" type="text" placeholder="快速搜尋日期（例 10/28）、工地名稱（例 長富）、或 颱風假...">
+        <input class="search-input" id="searchInput" type="text" placeholder="搜工地（如 全捷）、師傅姓名、日期（12/08）或異動（半天/颱風）…">
+        <button class="search-clear" id="searchClear" type="button" aria-label="清除搜尋">✕</button>
       </div>
       <div class="month-tabs" id="monthTabs"></div>
+      <div class="quick-filters" id="quickFilters"></div>
     </div>
+
+    <!-- 搜尋摘要條 -->
+    <div class="search-summary" id="searchSummary" hidden></div>
 
     <!-- 派工表清單 -->
     <section>
@@ -354,31 +425,51 @@ footer{text-align:center;font-size:12px;color:var(--dim2);margin-top:36px;line-h
     </section>
 
     <footer>
-      資料源：Google Drive 手動派工（共 <span id="fTotal">—</span> 份試算表） · 更新 <span id="fGen">—</span><br>
+      資料源：Google Drive 手動派工 ＋ 每日領款單（共 <span id="fTotal">—</span> 份） · 更新 <span id="fGen">—</span><br>
       <button class="logout-btn" id="logoutBtn">清除儲存的通行碼並登出</button>
     </footer>
   </main>
 </div>
 
+<!-- 出勤人員抽屜 -->
+<div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+<aside id="dayDrawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="drawer-head">
+    <div>
+      <div class="drawer-title" id="drawerTitle">—</div>
+      <div class="drawer-sub" id="drawerSub"></div>
+    </div>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="關閉">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
 <!-- Toast 提示 -->
 <div id="toast">
-  <span>✓</span><span id="toastMsg">已複製 LINE 格式文字！</span>
+  <span>✓</span><span id="toastMsg">已複製！</span>
 </div>
 
-<script src="data.enc.js?v=d146113f"></script>
+<script src="data.enc.js?v=b33686e1"></script>
 <script>
 (function(){
 "use strict";
 var RAW_DATA = null;
 var SHEETS = [];
+var DAY_BY_ISO = {};
 var ACTIVE_MONTH = "ALL";
+var QUICK_FILTER = "ALL";
 var SEARCH_QUERY = "";
+var searchTimer = null;
+var CURRENT_DRAWER_SHEET = null;
 
-/* ---------- 解密邏輯 ---------- */
+/* ---------- 工具函式 ---------- */
 function b64(s){var bin=atob(s),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;}
 function cat(a,b){var u=new Uint8Array(a.length+b.length);u.set(a,0);u.set(b,a.length);return u;}
 async function unlock(pw){
-  var e=window.__ENC__; if(!e) throw new Error('no data');
+  if(!window.__ENC__) throw {code:'NO_DATA'};
+  if(!window.crypto || !window.crypto.subtle) throw {code:'NO_CRYPTO'};
+  var e=window.__ENC__;
   var km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
   var key=await crypto.subtle.deriveKey(
     {name:'PBKDF2',salt:b64(e.salt),iterations:e.iter,hash:'SHA-256'},
@@ -390,27 +481,57 @@ async function unlock(pw){
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 
+function highlightText(txt, q){
+  var s = String(txt||'');
+  if(!q) return esc(s);
+  var lower = s.toLowerCase(), ql = q.toLowerCase();
+  var idx = lower.indexOf(ql);
+  if(idx < 0) return esc(s);
+  var out = '', pos = 0;
+  while(idx >= 0){
+    out += esc(s.slice(pos, idx)) + '<mark>' + esc(s.slice(idx, idx + ql.length)) + '</mark>';
+    pos = idx + ql.length;
+    idx = lower.indexOf(ql, pos);
+  }
+  return out + esc(s.slice(pos));
+}
+
+function isSafeSheetUrl(url){
+  return typeof url === 'string' && url.indexOf('https://docs.google.com/') === 0;
+}
+
+function formatRocDate(s){
+  if(s.roc && s.roc.length === 7){
+    return s.roc.slice(0,3) + '/' + s.roc.slice(3,5) + '/' + s.roc.slice(5,7);
+  }
+  return s.label || s.iso || '';
+}
+
 function showToast(msg){
   var el=document.getElementById('toast');
   document.getElementById('toastMsg').textContent=msg;
   el.classList.add('show');
-  setTimeout(function(){el.classList.remove('show');},2000);
+  setTimeout(function(){el.classList.remove('show');},2200);
 }
 
-function copyLineText(label, url){
-  var txt = label + '\n' + url;
+function copyText(txt, toastLabel){
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(txt).then(function(){
-      showToast('已複製：' + label + ' LINE 連結');
+      showToast(toastLabel);
     }).catch(function(){
-      prompt('請手動複製 LINE 文字：', txt);
+      prompt('請手動複製文字：', txt);
     });
   } else {
-    prompt('請手動複製 LINE 文字：', txt);
+    prompt('請手動複製文字：', txt);
   }
 }
 
-/* ---------- 渲染邏輯 ---------- */
+function copySheetLink(s){
+  if(!isSafeSheetUrl(s.url)){ showToast('無有效的試算表連結'); return; }
+  var title = formatRocDate(s) + ' ' + (s.weekday || '') + (s.note ? ('（' + s.note + '）') : '');
+  copyText(title.trim() + '\n' + s.url, '已複製：' + formatRocDate(s) + ' 試算表連結');
+}
+
 function getTodayIso(){
   var t=new Date();
   return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
@@ -421,7 +542,50 @@ function getTomorrowIso(){
   return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
 }
 
+/* ---------- 取得當日工地與人員明細 ---------- */
+function getDaySites(s){
+  var day = DAY_BY_ISO[s.iso] || null;
+  if(day && Array.isArray(day.sites)){
+    return { sites: day.sites, source: 'sign', day: day };
+  }
+  if(Array.isArray(s.live_sites) && s.live_sites.length){
+    return { sites: s.live_sites, source: 'live', day: null };
+  }
+  return { sites: [], source: 'none', day: null };
+}
+
+function tagClass(tag){
+  if(!tag) return '';
+  if(tag.indexOf('半天') >= 0) return 'tag-half';
+  return 'tag-abs';
+}
+
+function sheetHasTag(s){
+  var info = getDaySites(s);
+  return info.sites.some(function(st){
+    return (st.people||[]).some(function(p){ return !!p.tag; });
+  });
+}
+
+function sheetHasS7(s){
+  var info = getDaySites(s);
+  return info.sites.some(function(st){
+    return (st.people||[]).some(function(p){ return !!p.s7; });
+  });
+}
+
+function sheetHasMismatch(s){
+  var day = DAY_BY_ISO[s.iso];
+  return !!(day && day.header != null && day.header !== day.head);
+}
+
+/* ---------- 置頂快速派工通道 ---------- */
 function renderSpotlight(){
+  var sect = document.getElementById('spotlightSect');
+  var hasFilter = !!(SEARCH_QUERY.trim() || ACTIVE_MONTH !== 'ALL' || QUICK_FILTER !== 'ALL');
+  sect.classList.toggle('collapsed', hasFilter);
+  if(hasFilter) return;
+
   var todayIso = getTodayIso();
   var tomorrowIso = getTomorrowIso();
   var grid = document.getElementById('spotlightGrid');
@@ -430,11 +594,9 @@ function renderSpotlight(){
   var tomorrowItem = SHEETS.find(function(s){return s.iso === tomorrowIso;});
   var todayItem = SHEETS.find(function(s){return s.iso === todayIso;});
 
-  // 如果明天或今天沒建檔，取最新的一兩筆展示
   var itemsToShow = [];
   if(tomorrowItem) itemsToShow.push({item: tomorrowItem, type:'tomorrow', title:'🔥 明日派工'});
   if(todayItem) itemsToShow.push({item: todayItem, type:'today', title:'📌 今日派工'});
-
   if(itemsToShow.length === 0 && SHEETS.length > 0){
     itemsToShow.push({item: SHEETS[0], type:'latest', title:'🚀 最新派工單'});
     if(SHEETS.length > 1) itemsToShow.push({item: SHEETS[1], type:'recent', title:'📋 近期派工單'});
@@ -444,29 +606,44 @@ function renderSpotlight(){
 
   itemsToShow.forEach(function(entry){
     var s = entry.item;
+    var info = getDaySites(s);
     var card = document.createElement('div');
     card.className = 'spot-card ' + (entry.type==='tomorrow'?'tomorrow':'');
+    card.onclick = function(){ openDrawer(s, null); };
 
     var badgeHtml = '';
-    if(entry.type === 'tomorrow'){
-      badgeHtml = '<span class="spot-badge badge-tomorrow">🔥 明日派工</span>';
-    } else if(entry.type === 'today'){
-      badgeHtml = '<span class="spot-badge badge-today">📌 今日派工</span>';
-    } else {
-      badgeHtml = '<span class="spot-badge" style="background:#2b3d2e;color:#c9a84c">'+esc(entry.title)+'</span>';
-    }
-    if(s.note){
-      badgeHtml += ' <span class="spot-badge badge-note">'+esc(s.note)+'</span>';
-    }
+    if(entry.type === 'tomorrow') badgeHtml = '<span class="spot-badge badge-tomorrow">🔥 明日派工</span>';
+    else if(entry.type === 'today') badgeHtml = '<span class="spot-badge badge-today">📌 今日派工</span>';
+    else badgeHtml = '<span class="spot-badge" style="background:#2b3d2e;color:#c9a84c">'+esc(entry.title)+'</span>';
+    if(s.note) badgeHtml += ' <span class="spot-badge badge-note">'+esc(s.note)+'</span>';
 
     var headTxt = (s.head != null) ? (s.head + ' 人') : '未排班';
     var siteTxt = (s.site_count > 0) ? (s.site_count + ' 處工地') : '';
-    var sitesPreview = (s.sites && s.sites.length) ? ('工地：' + s.sites.slice(0, 5).join('、') + (s.sites.length>5?'…':'')) : '尚未安排人員與工地';
+    var srcBadge = info.source === 'sign'
+      ? '<span class="badge-sub badge-sign">✓ 領款單</span>'
+      : (info.source === 'live' ? '<span class="badge-sub badge-live">📝 試算表預覽</span>' : '');
 
+    var chipsHtml = '';
+    if(info.sites.length){
+      chipsHtml = '<div class="site-chips">' + info.sites.map(function(st){
+        var cnt = (st.people||[]).length;
+        return '<button type="button" class="site-chip" data-site="'+esc(st.name)+'">'
+          + esc(st.name) + (cnt ? '<span class="cnt">(' + cnt + ')</span>' : '')
+          + '</button>';
+      }).join('') + '</div>';
+    } else if(s.sites && s.sites.length){
+      chipsHtml = '<div class="site-chips">' + s.sites.map(function(nm){
+        return '<button type="button" class="site-chip" data-site="'+esc(nm)+'">'+esc(nm)+'</button>';
+      }).join('') + '</div>';
+    } else {
+      chipsHtml = '<div style="font-size:12px;color:var(--dim2);margin-bottom:10px">尚未安排人員與工地</div>';
+    }
+
+    var safeUrl = isSafeSheetUrl(s.url);
     card.innerHTML =
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">'
-        + badgeHtml
-        + '<span style="font-size:12px;color:var(--steel)">' + esc(s.iso) + '</span>'
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">'
+        + '<div>' + badgeHtml + '</div>'
+        + '<div style="display:flex;gap:5px;align-items:center">' + srcBadge + '<span style="font-size:12px;color:var(--steel)">' + esc(s.iso) + '</span></div>'
       + '</div>'
       + '<div class="spot-date-row">'
         + '<div><span class="spot-date">' + esc(s.label) + '</span><span class="spot-weekday">' + esc(s.weekday) + '</span></div>'
@@ -475,32 +652,46 @@ function renderSpotlight(){
         + '<span class="meta-chip highlight">👥 <b>' + esc(headTxt) + '</b></span>'
         + (siteTxt ? ('<span class="meta-chip">🏗️ ' + esc(siteTxt) + '</span>') : '')
       + '</div>'
-      + '<div class="spot-sites">' + esc(sitesPreview) + '</div>'
+      + chipsHtml
       + '<div class="spot-actions">'
-        + '<a class="btn-open-main" href="' + esc(s.url) + '" target="_blank" rel="noopener">開啟 Google 試算表 ↗</a>'
-        + '<button class="btn-copy-main" data-label="' + esc(s.label) + '" data-url="' + esc(s.url) + '">📋 複製 LINE</button>'
+        + '<button type="button" class="btn-card-people" style="padding:10px 12px">👥 看人員</button>'
+        + '<a class="btn-open-main ' + (safeUrl?'':'disabled') + '" href="' + (safeUrl?esc(s.url):'#') + '" target="_blank" rel="noopener">開啟試算表 ↗</a>'
+        + '<button type="button" class="btn-copy-main ' + (safeUrl?'':'disabled') + '">📋 複製連結</button>'
       + '</div>';
+
+    card.querySelectorAll('.site-chip').forEach(function(ch){
+      ch.onclick = function(e){ e.stopPropagation(); openDrawer(s, ch.getAttribute('data-site')); };
+    });
+    card.querySelector('.btn-card-people').onclick = function(e){ e.stopPropagation(); openDrawer(s, null); };
+    card.querySelector('.btn-open-main').onclick = function(e){ e.stopPropagation(); if(!safeUrl) e.preventDefault(); };
+    card.querySelector('.btn-copy-main').onclick = function(e){ e.stopPropagation(); copySheetLink(s); };
 
     grid.appendChild(card);
   });
-
-  // 綁定複製事件
-  grid.querySelectorAll('.btn-copy-main').forEach(function(btn){
-    btn.onclick = function(){
-      copyLineText(btn.getAttribute('data-label'), btn.getAttribute('data-url'));
-    };
-  });
 }
 
+/* ---------- 月份頁籤與快篩 ---------- */
 function renderMonthTabs(){
   var tabs = document.getElementById('monthTabs');
   var months = {};
+  var monthOrder = {};
   SHEETS.forEach(function(s){
-    if(s.month_group) months[s.month_group] = (months[s.month_group]||0) + 1;
+    if(s.month_group){
+      months[s.month_group] = (months[s.month_group]||0) + 1;
+      if(!monthOrder[s.month_group] && s.roc && s.roc.length >= 5){
+        monthOrder[s.month_group] = parseInt(s.roc.slice(0,5), 10) || 0;
+      }
+    }
   });
 
+  if(ACTIVE_MONTH !== 'ALL' && !months[ACTIVE_MONTH]){
+    ACTIVE_MONTH = 'ALL';
+  }
+
   var html = '<button class="month-btn ' + (ACTIVE_MONTH==='ALL'?'active':'') + '" data-m="ALL">全部 (' + SHEETS.length + ')</button>';
-  Object.keys(months).sort().reverse().forEach(function(m){
+  Object.keys(months).sort(function(a,b){
+    return (monthOrder[b]||0) - (monthOrder[a]||0);
+  }).forEach(function(m){
     html += '<button class="month-btn ' + (ACTIVE_MONTH===m?'active':'') + '" data-m="' + esc(m) + '">'
           + esc(m) + ' (' + months[m] + ')</button>';
   });
@@ -509,56 +700,233 @@ function renderMonthTabs(){
   tabs.querySelectorAll('.month-btn').forEach(function(btn){
     btn.onclick = function(){
       ACTIVE_MONTH = btn.getAttribute('data-m');
+      renderSpotlight();
       renderMonthTabs();
       renderSheetGrid();
     };
   });
 }
 
+function renderQuickFilters(){
+  var box = document.getElementById('quickFilters');
+  var defs = [
+    {k:'ALL', label:'全部狀態'},
+    {k:'TAG', label:'⚠ 有異動（半天/未出/取消）'},
+    {k:'S7',  label:'🟣 含 S7 支援'},
+    {k:'MISMATCH', label:'📋 表頭人數不符'}
+  ];
+  box.innerHTML = defs.map(function(d){
+    return '<button type="button" class="qf-btn ' + (QUICK_FILTER===d.k?'active':'') + '" data-qf="' + d.k + '">' + d.label + '</button>';
+  }).join('');
+  box.querySelectorAll('.qf-btn').forEach(function(btn){
+    btn.onclick = function(){
+      QUICK_FILTER = btn.getAttribute('data-qf');
+      renderSpotlight();
+      renderQuickFilters();
+      renderSheetGrid();
+    };
+  });
+}
+
+/* ---------- 搜尋命中計算 ---------- */
+function evaluateMatch(s, q){
+  var info = getDaySites(s);
+  var sites = info.sites;
+  if(!q) return { matched: true, matchedSites: [], matchedPeopleCount: 0, matchedSiteHits: [] };
+
+  var basicHit =
+    (s.label && s.label.toLowerCase().indexOf(q) >= 0) ||
+    (s.iso && s.iso.toLowerCase().indexOf(q) >= 0) ||
+    (s.roc && s.roc.toLowerCase().indexOf(q) >= 0) ||
+    (s.weekday && s.weekday.toLowerCase().indexOf(q) >= 0) ||
+    (s.note && s.note.toLowerCase().indexOf(q) >= 0);
+
+  var matchedSites = [];
+  var matchedSiteHits = [];
+  var s7Query = (q === 's7' || q === '紹齊');
+
+  if(sites.length){
+    sites.forEach(function(st){
+      var siteHit = st.name.toLowerCase().indexOf(q) >= 0;
+      var pplHit = (st.people||[]).filter(function(p){
+        return (p.n && p.n.toLowerCase().indexOf(q) >= 0) ||
+               (p.tag && p.tag.toLowerCase().indexOf(q) >= 0) ||
+               (s7Query && p.s7);
+      });
+      if(siteHit || pplHit.length){
+        matchedSites.push({ site: st, siteHit: siteHit, pplHit: pplHit });
+        matchedSiteHits.push(st.name);
+      }
+    });
+  } else if(s.sites && s.sites.length){
+    s.sites.forEach(function(nm){
+      if(nm.toLowerCase().indexOf(q) >= 0){
+        matchedSiteHits.push(nm);
+        matchedSites.push({ site: {name: nm, people: []}, siteHit: true, pplHit: [] });
+      }
+    });
+  }
+
+  return {
+    matched: basicHit || matchedSites.length > 0,
+    matchedSites: matchedSites,
+    matchedSiteHits: matchedSiteHits
+  };
+}
+
+/* ---------- 渲染搜尋摘要條 ---------- */
+function renderSearchSummary(q, matches){
+  var box = document.getElementById('searchSummary');
+  if(!q || matches.length === 0){
+    box.hidden = true;
+    box.innerHTML = '';
+    return;
+  }
+
+  var workerCounts = {};
+  var siteCounts = {};
+  var totalPersonTurns = 0;
+
+  matches.forEach(function(m){
+    var targetSites = m.res.matchedSites.length ? m.res.matchedSites.map(function(x){return x.site;}) : getDaySites(m.sheet).sites;
+    targetSites.forEach(function(st){
+      if(st.name) siteCounts[st.name] = (siteCounts[st.name]||0) + 1;
+      (st.people||[]).forEach(function(p){
+        totalPersonTurns += 1;
+        workerCounts[p.n] = (workerCounts[p.n]||0) + 1;
+      });
+    });
+  });
+
+  var topWorkers = Object.keys(workerCounts).sort(function(a,b){return workerCounts[b]-workerCounts[a];}).slice(0,4);
+  var topSites = Object.keys(siteCounts).sort(function(a,b){return siteCounts[b]-siteCounts[a];}).slice(0,3);
+
+  var pillsHtml = '';
+  if(topWorkers.length){
+    pillsHtml = '<div class="sum-top"><span style="color:var(--dim);font-size:12px">常出現師傅：</span>'
+      + topWorkers.map(function(n){
+          return '<button type="button" class="sum-pill" data-q="'+esc(n)+'">'+esc(n)+' ('+workerCounts[n]+')</button>';
+        }).join('')
+      + '</div>';
+  } else if(topSites.length){
+    pillsHtml = '<div class="sum-top"><span style="color:var(--dim);font-size:12px">工地：</span>'
+      + topSites.map(function(n){
+          return '<button type="button" class="sum-pill" data-q="'+esc(n)+'">'+esc(n)+' ('+siteCounts[n]+')</button>';
+        }).join('')
+      + '</div>';
+  }
+
+  box.innerHTML =
+    '<div>🔍 關鍵字「<b>' + esc(SEARCH_QUERY.trim()) + '</b>」：命中 <b>' + matches.length + '</b> 天'
+    + (totalPersonTurns ? (' · 相關出勤 <b>' + totalPersonTurns + '</b> 人次') : '') + '</div>'
+    + pillsHtml;
+  box.hidden = false;
+
+  box.querySelectorAll('.sum-pill').forEach(function(p){
+    p.onclick = function(){
+      var val = p.getAttribute('data-q');
+      document.getElementById('searchInput').value = val;
+      SEARCH_QUERY = val;
+      document.getElementById('searchClear').classList.add('show');
+      renderSpotlight();
+      renderSheetGrid();
+    };
+  });
+}
+
+/* ---------- 渲染派工表清單 ---------- */
 function renderSheetGrid(){
   var grid = document.getElementById('sheetGrid');
   grid.innerHTML = '';
 
   var q = SEARCH_QUERY.toLowerCase().trim();
-  var filtered = SHEETS.filter(function(s){
-    if(ACTIVE_MONTH !== 'ALL' && s.month_group !== ACTIVE_MONTH) return false;
-    if(!q) return true;
-    if(s.label.toLowerCase().includes(q)) return true;
-    if(s.iso.toLowerCase().includes(q)) return true;
-    if(s.weekday.toLowerCase().includes(q)) return true;
-    if(s.note && s.note.toLowerCase().includes(q)) return true;
-    if(s.sites && s.sites.some(function(st){ return st.toLowerCase().includes(q); })) return true;
-    return false;
+  var matches = [];
+
+  SHEETS.forEach(function(s){
+    if(ACTIVE_MONTH !== 'ALL' && s.month_group !== ACTIVE_MONTH) return;
+    if(QUICK_FILTER === 'TAG' && !sheetHasTag(s)) return;
+    if(QUICK_FILTER === 'S7' && !sheetHasS7(s)) return;
+    if(QUICK_FILTER === 'MISMATCH' && !sheetHasMismatch(s)) return;
+
+    var res = evaluateMatch(s, q);
+    if(res.matched){
+      matches.push({ sheet: s, res: res });
+    }
   });
 
-  document.getElementById('listSummary').textContent = '顯示 ' + filtered.length + ' / 共 ' + SHEETS.length + ' 份';
+  document.getElementById('listSummary').textContent = '顯示 ' + matches.length + ' / 共 ' + SHEETS.length + ' 份';
+  renderSearchSummary(q, matches);
 
-  if(filtered.length === 0){
-    grid.innerHTML = '<div class="empty-state">查無符合條件的派工試算表</div>';
+  if(matches.length === 0){
+    grid.innerHTML = '<div class="empty-state">查無符合條件的派工表，請調整關鍵字或月份</div>';
     return;
   }
 
   var todayIso = getTodayIso();
   var tomorrowIso = getTomorrowIso();
 
-  filtered.forEach(function(s){
+  matches.forEach(function(entry){
+    var s = entry.sheet;
+    var res = entry.res;
+    var info = getDaySites(s);
     var card = document.createElement('div');
     card.className = 'sheet-card';
+    card.onclick = function(){ openDrawer(s, res.matchedSiteHits[0] || null); };
 
     var badgeHtml = '';
-    if(s.iso === tomorrowIso){
-      badgeHtml += '<span class="badge-sub" style="background:#c9a84c;color:#050805">明日</span> ';
-    } else if(s.iso === todayIso){
-      badgeHtml += '<span class="badge-sub" style="background:#3b82f6;color:#ffffff">今日</span> ';
-    }
-    if(s.note){
-      badgeHtml += '<span class="badge-sub badge-typhoon">' + esc(s.note) + '</span>';
+    if(s.iso === tomorrowIso) badgeHtml += '<span class="badge-sub" style="background:#c9a84c;color:#050805">明日</span>';
+    else if(s.iso === todayIso) badgeHtml += '<span class="badge-sub" style="background:#3b82f6;color:#fff">今日</span>';
+    if(s.note) badgeHtml += '<span class="badge-sub badge-typhoon">' + esc(s.note) + '</span>';
+    if(info.source === 'sign') badgeHtml += '<span class="badge-sub badge-sign">✓ 領款單</span>';
+    else if(info.source === 'live') badgeHtml += '<span class="badge-sub badge-live">📝 預覽</span>';
+    if(info.day && info.day.header != null && info.day.header !== info.day.head){
+      badgeHtml += '<span class="badge-sub badge-mismatch">⚠ 表頭' + info.day.header + '</span>';
     }
 
     var headTxt = (s.head != null) ? (s.head + ' 人') : '未排';
     var siteTxt = (s.site_count > 0) ? (s.site_count + ' 工地') : '';
-    var sitesPreview = (s.sites && s.sites.length) ? s.sites.join(' · ') : (s.note ? s.note : '無人員明細');
 
+    var chipsHtml = '';
+    if(info.sites.length){
+      chipsHtml = '<div class="site-chips">' + info.sites.map(function(st){
+        var isHit = res.matchedSiteHits.indexOf(st.name) >= 0;
+        var cnt = (st.people||[]).length;
+        return '<button type="button" class="site-chip ' + (isHit?'hit':'') + '" data-site="'+esc(st.name)+'">'
+          + (q ? highlightText(st.name, q) : esc(st.name))
+          + (cnt ? '<span class="cnt">(' + cnt + ')</span>' : '')
+          + '</button>';
+      }).join('') + '</div>';
+    } else if(s.sites && s.sites.length){
+      chipsHtml = '<div class="site-chips">' + s.sites.map(function(nm){
+        var isHit = res.matchedSiteHits.indexOf(nm) >= 0;
+        return '<button type="button" class="site-chip ' + (isHit?'hit':'') + '" data-site="'+esc(nm)+'">'
+          + (q ? highlightText(nm, q) : esc(nm)) + '</button>';
+      }).join('') + '</div>';
+    } else {
+      chipsHtml = '<div style="font-size:12px;color:var(--dim2);margin-bottom:10px">' + esc(s.note || '無人員明細') + '</div>';
+    }
+
+    var matchPreviewHtml = '';
+    if(q && res.matchedSites.length){
+      matchPreviewHtml = '<div class="match-preview">' + res.matchedSites.slice(0,3).map(function(ms){
+        var st = ms.site;
+        var ppl = st.people || [];
+        var pplStr = ppl.length
+          ? ppl.map(function(p){
+              var nm = highlightText(p.n, q);
+              var extra = '';
+              if(p.s7) extra += '[S7]';
+              if(p.tag) extra += '(' + esc(p.tag) + ')';
+              return nm + (extra ? '<span style="color:var(--warn);font-size:11px">' + extra + '</span>' : '');
+            }).join('、')
+          : '<span style="color:var(--dim)">暫無人名</span>';
+        return '<div class="mp-row"><span class="mp-site">' + highlightText(st.name, q) + '</span>：'
+          + '<span class="mp-ppl">' + pplStr + '</span></div>';
+      }).join('') + (res.matchedSites.length > 3 ? '<div style="font-size:11px;color:var(--dim)">…點卡片看完整 ' + res.matchedSites.length + ' 處工地</div>' : '')
+      + '</div>';
+    }
+
+    var safeUrl = isSafeSheetUrl(s.url);
     card.innerHTML =
       '<div>'
         + '<div class="card-head">'
@@ -571,28 +939,142 @@ function renderSheetGrid(){
         + '<div class="card-stat">'
           + '<span class="stat-pill">👥 ' + esc(headTxt) + '</span>'
           + (siteTxt ? ('<span class="stat-pill">🏗️ ' + esc(siteTxt) + '</span>') : '')
-          + '<span class="stat-pill" style="margin-left:auto">' + esc(s.iso.slice(5)) + '</span>'
+          + '<span class="stat-pill" style="margin-left:auto">' + esc(formatRocDate(s)) + '</span>'
         + '</div>'
-        + '<div class="card-sites" title="' + esc(sitesPreview) + '">' + esc(sitesPreview) + '</div>'
+        + chipsHtml
+        + matchPreviewHtml
       + '</div>'
       + '<div class="card-actions">'
-        + '<a class="btn-card-open" href="' + esc(s.url) + '" target="_blank" rel="noopener">開啟試算表 ↗</a>'
-        + '<button class="btn-card-copy" data-label="' + esc(s.label) + '" data-url="' + esc(s.url) + '">📋 複製</button>'
+        + '<button type="button" class="btn-card-people">👥 看人員</button>'
+        + '<a class="btn-card-open ' + (safeUrl?'':'disabled') + '" href="' + (safeUrl?esc(s.url):'#') + '" target="_blank" rel="noopener">試算表 ↗</a>'
+        + '<button type="button" class="btn-card-copy ' + (safeUrl?'':'disabled') + '">📋 複製連結</button>'
       + '</div>';
+
+    card.querySelectorAll('.site-chip').forEach(function(ch){
+      ch.onclick = function(e){ e.stopPropagation(); openDrawer(s, ch.getAttribute('data-site')); };
+    });
+    card.querySelector('.btn-card-people').onclick = function(e){ e.stopPropagation(); openDrawer(s, res.matchedSiteHits[0] || null); };
+    card.querySelector('.btn-card-open').onclick = function(e){ e.stopPropagation(); if(!safeUrl) e.preventDefault(); };
+    card.querySelector('.btn-card-copy').onclick = function(e){ e.stopPropagation(); copySheetLink(s); };
 
     grid.appendChild(card);
   });
+}
 
-  grid.querySelectorAll('.btn-card-copy').forEach(function(btn){
-    btn.onclick = function(){
-      copyLineText(btn.getAttribute('data-label'), btn.getAttribute('data-url'));
-    };
+/* ---------- 當日出勤人員抽屜 ---------- */
+function buildLineRosterText(s, info){
+  var lines = [formatRocDate(s) + ' ' + (s.weekday||'') + ' 出勤名單（共 ' + (s.head != null ? s.head : 0) + ' 人）'];
+  if(s.note) lines[0] += ' [' + s.note + ']';
+  info.sites.forEach(function(st, idx){
+    var ppl = (st.people||[]).map(function(p){
+      var txt = (p.s7 ? 'S7' : '') + p.n;
+      if(p.tag) txt += '（' + p.tag + '）';
+      return txt;
+    });
+    lines.push((idx+1) + '. ' + st.name + '（' + ppl.length + '人）：' + (ppl.length ? ppl.join('、') : '待補'));
+  });
+  return lines.join('\n');
+}
+
+function openDrawer(s, focusSiteName){
+  CURRENT_DRAWER_SHEET = s;
+  var info = getDaySites(s);
+  var q = SEARCH_QUERY.toLowerCase().trim();
+
+  var titleEl = document.getElementById('drawerTitle');
+  titleEl.innerHTML = '<span>' + esc(s.label) + ' ' + esc(s.weekday) + '</span>'
+    + '<span style="font-size:13px;color:var(--steel);font-weight:600">' + esc(formatRocDate(s)) + '</span>';
+
+  var subHtml = '';
+  if(info.source === 'sign') subHtml += '<span class="badge-sub badge-sign">✓ 領款單確認</span>';
+  else if(info.source === 'live') subHtml += '<span class="badge-sub badge-live">📝 試算表暫排預覽</span>';
+  else subHtml += '<span class="badge-sub" style="background:var(--panel2);color:var(--dim)">尚無出勤資料</span>';
+
+  subHtml += '<span class="stat-pill">👥 ' + (s.head != null ? s.head + ' 人' : '未排') + '</span>';
+  if(s.site_count > 0) subHtml += '<span class="stat-pill">🏗️ ' + s.site_count + ' 工地</span>';
+  if(s.note) subHtml += '<span class="badge-sub badge-typhoon">' + esc(s.note) + '</span>';
+  if(info.day && info.day.header != null && info.day.header !== info.day.head){
+    subHtml += '<span class="badge-sub badge-mismatch">⚠ 表頭記 ' + info.day.header + ' / 實列 ' + info.day.head + '</span>';
+  }
+  document.getElementById('drawerSub').innerHTML = subHtml;
+
+  var bodyEl = document.getElementById('drawerBody');
+  if(!info.sites.length){
+    bodyEl.innerHTML = '<div class="drawer-empty">此日期尚無已解析的人員明細'
+      + (s.sites && s.sites.length ? ('<br><br>預排工地：' + esc(s.sites.join('、'))) : '')
+      + '</div>';
+  } else {
+    var ordered = info.sites.slice().sort(function(a, b){
+      var aFocus = (focusSiteName && a.name === focusSiteName) ? 2 : ((q && a.name.toLowerCase().indexOf(q) >= 0) ? 1 : 0);
+      var bFocus = (focusSiteName && b.name === focusSiteName) ? 2 : ((q && b.name.toLowerCase().indexOf(q) >= 0) ? 1 : 0);
+      return bFocus - aFocus;
+    });
+
+    bodyEl.innerHTML = ordered.map(function(st){
+      var isFocused = (focusSiteName && st.name === focusSiteName) ||
+                      (q && (st.name.toLowerCase().indexOf(q) >= 0 || (st.people||[]).some(function(p){return p.n.toLowerCase().indexOf(q)>=0;})));
+      var pplHtml = (st.people||[]).length
+        ? st.people.map(function(p){
+            var pHit = q && (p.n.toLowerCase().indexOf(q) >= 0 || (p.tag && p.tag.toLowerCase().indexOf(q) >= 0));
+            return '<span class="p-pill ' + (pHit?'hit':'') + '">'
+              + (p.s7 ? '<span class="p-tag tag-s7">S7</span>' : '')
+              + '<span>' + (q ? highlightText(p.n, q) : esc(p.n)) + '</span>'
+              + (p.tag ? '<span class="p-tag ' + tagClass(p.tag) + '">' + esc(p.tag) + '</span>' : '')
+              + '</span>';
+          }).join('')
+        : '<span style="font-size:12.5px;color:var(--dim)">（此工地暫無人員名單）</span>';
+
+      return '<div class="d-site-card ' + (isFocused?'focused':'') + '">'
+        + '<div class="d-site-head">'
+          + '<div class="d-site-name">' + (q ? highlightText(st.name, q) : esc(st.name)) + '</div>'
+          + '<div class="d-site-cnt">' + (st.people||[]).length + ' 人</div>'
+        + '</div>'
+        + '<div class="d-people">' + pplHtml + '</div>'
+      + '</div>';
+    }).join('');
+  }
+
+  var footEl = document.getElementById('drawerFoot');
+  var safeUrl = isSafeSheetUrl(s.url);
+  var hasCmdDay = !!DAY_BY_ISO[s.iso];
+
+  footEl.innerHTML =
+    '<button type="button" class="d-btn primary btn-full" id="dCopyRoster" ' + (info.sites.length?'':'disabled') + '>📋 複製當日出勤名單（LINE 純文字）</button>'
+    + '<a class="d-btn ' + (hasCmdDay?'':'disabled') + '" href="' + (hasCmdDay?('index.html?date='+encodeURIComponent(s.iso)):'#') + '">🎖️ 指揮台看這天</a>'
+    + '<a class="d-btn ' + (safeUrl?'':'disabled') + '" href="' + (safeUrl?esc(s.url):'#') + '" target="_blank" rel="noopener">開啟 Google 試算表 ↗</a>';
+
+  document.getElementById('dCopyRoster').onclick = function(){
+    copyText(buildLineRosterText(s, info), '已複製 ' + formatRocDate(s) + ' 出勤名單！');
+  };
+
+  var bd = document.getElementById('drawerBackdrop');
+  var dw = document.getElementById('dayDrawer');
+  bd.hidden = false; dw.hidden = false;
+  requestAnimationFrame(function(){
+    bd.classList.add('open');
+    dw.classList.add('open');
   });
 }
 
+function closeDrawer(){
+  var bd = document.getElementById('drawerBackdrop');
+  var dw = document.getElementById('dayDrawer');
+  bd.classList.remove('open');
+  dw.classList.remove('open');
+  setTimeout(function(){
+    bd.hidden = true;
+    dw.hidden = true;
+  }, 220);
+}
+
+/* ---------- 啟動與事件綁定 ---------- */
 function boot(data){
   RAW_DATA = data;
-  SHEETS = (data.dispatch_sheets || []).slice().sort(function(a,b){ return String(b.iso||'').localeCompare(String(a.iso||'')); });
+  DAY_BY_ISO = {};
+  (data.days || []).forEach(function(d){ DAY_BY_ISO[d.date] = d; });
+  SHEETS = (data.dispatch_sheets || []).slice().sort(function(a,b){
+    return String(b.iso||'').localeCompare(String(a.iso||''));
+  });
 
   document.getElementById('fTotal').textContent = SHEETS.length;
   document.getElementById('fGen').textContent = data.generated || '剛剛';
@@ -602,12 +1084,39 @@ function boot(data){
 
   renderSpotlight();
   renderMonthTabs();
+  renderQuickFilters();
   renderSheetGrid();
 
-  document.getElementById('searchInput').oninput = function(e){
-    SEARCH_QUERY = e.target.value;
-    renderSheetGrid();
+  var searchInput = document.getElementById('searchInput');
+  var searchClear = document.getElementById('searchClear');
+
+  searchInput.oninput = function(e){
+    var val = e.target.value;
+    searchClear.classList.toggle('show', val.length > 0);
+    if(searchTimer) clearTimeout(searchTimer);
+    searchTimer = setTimeout(function(){
+      SEARCH_QUERY = val;
+      renderSpotlight();
+      renderSheetGrid();
+    }, 150);
   };
+
+  searchClear.onclick = function(){
+    searchInput.value = '';
+    SEARCH_QUERY = '';
+    searchClear.classList.remove('show');
+    renderSpotlight();
+    renderSheetGrid();
+    searchInput.focus();
+  };
+
+  document.getElementById('drawerClose').onclick = closeDrawer;
+  document.getElementById('drawerBackdrop').onclick = closeDrawer;
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && !document.getElementById('dayDrawer').hidden){
+      closeDrawer();
+    }
+  });
 
   document.getElementById('logoutBtn').onclick = function(){
     try{localStorage.removeItem('cola_explorer_pw');localStorage.removeItem('k7_crew_pw');sessionStorage.removeItem('cola_explorer_pw');}catch(e){}
@@ -615,16 +1124,18 @@ function boot(data){
   };
 }
 
-/* ---------- 認證解鎖 ---------- */
+/* ---------- 認證解鎖（錯誤分流） ---------- */
 async function tryPw(pw, remember){
   try{
     var data = await unlock(pw);
     if(remember){try{localStorage.setItem('cola_explorer_pw',pw);localStorage.setItem('k7_crew_pw',pw);}catch(e){}}
     try{sessionStorage.setItem('cola_explorer_pw',pw);}catch(e){}
     boot(data);
-    return true;
+    return { ok: true };
   }catch(e){
-    return false;
+    if(e && e.code === 'NO_DATA') return { ok: false, msg: '資料檔載入失敗，請重新整理' };
+    if(e && e.code === 'NO_CRYPTO') return { ok: false, msg: '需要 HTTPS 或本機環境才能解密' };
+    return { ok: false, msg: '通行碼不正確' };
   }
 }
 
@@ -633,9 +1144,9 @@ gobtn.onclick = async function(){
   var pw = pwin.value.trim();
   if(!pw){document.getElementById('lerr').textContent='請輸入通行碼';return;}
   gobtn.textContent='驗證中…';gobtn.disabled=true;
-  var ok = await tryPw(pw, document.getElementById('remember').checked);
-  if(!ok){
-    document.getElementById('lerr').textContent='通行碼不正確';
+  var res = await tryPw(pw, document.getElementById('remember').checked);
+  if(!res.ok){
+    document.getElementById('lerr').textContent=res.msg;
     gobtn.textContent='進 入';gobtn.disabled=false;
     pwin.select();
   }
@@ -647,8 +1158,11 @@ pwin.addEventListener('keydown',function(e){if(e.key==='Enter')gobtn.click();});
   try{pw = sessionStorage.getItem('cola_explorer_pw') || localStorage.getItem('cola_explorer_pw') || localStorage.getItem('k7_crew_pw');}catch(e){}
   if(pw){
     gobtn.textContent='驗證中…';gobtn.disabled=true;
-    tryPw(pw, true).then(function(ok){
-      if(!ok){gobtn.textContent='進 入';gobtn.disabled=false;}
+    tryPw(pw, true).then(function(res){
+      if(!res.ok){
+        if(res.msg !== '通行碼不正確') document.getElementById('lerr').textContent=res.msg;
+        gobtn.textContent='進 入';gobtn.disabled=false;
+      }
     });
   }else{
     setTimeout(function(){pwin.focus();},300);

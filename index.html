@@ -1010,7 +1010,7 @@ footer{text-align:center;color:var(--dim2);font-size:10px;padding:18px 12px 8px;
   <div class="shbody" id="shBody"></div>
 </div>
 
-<script src="data.enc.js?v=d146113f"></script>
+<script src="data.enc.js?v=b33686e1"></script>
 <script>
 (function(){
 "use strict";
@@ -2324,10 +2324,14 @@ function boot(data){
   data.days.forEach(function(d){BYDATE[d.date]=d;});
   buildIndex(data.days);
 
-  /* 預設定位至今日，避免預先建好明日派工單時跳到明日而隱藏今日待命 */
+  /* 支援 ?date=YYYY-MM-DD 深層跳轉；否則預設定位至今日，避免預先建好明日派工單時跳到明日而隱藏今日待命 */
   var t=new Date();
   var todayIso=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
-  if(BYDATE[todayIso]) curDate=todayIso;
+  var urlDate=null;
+  try{urlDate=new URLSearchParams(location.search).get('date');}catch(e){}
+  if(urlDate && BYDATE[urlDate]){
+    curDate=urlDate;
+  } else if(BYDATE[todayIso]) curDate=todayIso;
   else{
     var past=DAYS.filter(function(x){return x<=todayIso;});
     curDate=past.length?past[past.length-1]:DAYS[DAYS.length-1];
