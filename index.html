@@ -677,6 +677,84 @@ footer{text-align:center;color:var(--dim2);font-size:10px;padding:18px 12px 8px;
   background: var(--gold);
   color: #0c110c;
 }
+.ssb-addr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: #0d160f;
+  border: 1px solid #243928;
+  font-size: 12px;
+  color: #d7e4d3;
+  line-height: 1.4;
+}
+.ssb-addr-txt {
+  flex: 1 1 auto;
+  min-width: 160px;
+}
+.ssb-addr-note {
+  color: var(--dim);
+  font-size: 11px;
+  margin-left: 6px;
+}
+.ssb-map-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 5px;
+  border: 1px solid var(--golddim);
+  background: rgba(201,168,76,.14);
+  color: var(--goldlit);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.ssb-map-btn:hover {
+  background: rgba(201,168,76,.3);
+}
+.ssb-match-reason {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  font-size: 11.5px;
+  color: var(--goldlit);
+}
+.ssb-reason-chip {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(201,168,76,.14);
+  border: 1px solid rgba(201,168,76,.4);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--goldlit);
+}
+.ssb-person-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 5px;
+  border: 1px solid #3c5f41;
+  background: #142418;
+  color: #cfe8cd;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ssb-person-shortcut:hover {
+  border-color: var(--gold);
+  color: var(--goldlit);
+}
 
 /* ---------- 進化升級：明日預覽條 / 收單動作 / 可調動名單 / 本月戰報 ---------- */
 .tmr-bar {
@@ -914,13 +992,13 @@ footer{text-align:center;color:var(--dim2);font-size:10px;padding:18px 12px 8px;
     <div class="site-search-banner" id="siteSearchBanner">
       <div class="ssb-head">
         <div class="ssb-title">
-          <span>🔍</span> <span>工地人員查詢</span>
+          <span>🔍</span> <span>萬用查詢（工地／地址／師傅／日期）</span>
         </div>
         <span class="ssb-sub" id="ssbTotalSites">— 個歷史工地</span>
       </div>
       <div class="ssb-input-row">
         <div class="ssb-input-wrap">
-          <input type="text" id="siteSearchInput" class="ssb-input" list="siteSearchList" placeholder="輸入工地名稱（例如：長富、民儒、東鈺...）" autocomplete="off">
+          <input type="text" id="siteSearchInput" class="ssb-input" list="siteSearchList" placeholder="輸入工地名、地址路名、師傅名或日期（例：石壁、馮威龍 蘇少熙、12/11）" autocomplete="off">
           <button id="siteSearchClear" class="ssb-clear" title="清除" hidden>✕</button>
         </div>
         <button id="siteSearchBtn" class="ssb-btn">查 詢</button>
@@ -1010,7 +1088,7 @@ footer{text-align:center;color:var(--dim2);font-size:10px;padding:18px 12px 8px;
   <div class="shbody" id="shBody"></div>
 </div>
 
-<script src="data.enc.js?v=de5a9505"></script>
+<script src="data.enc.js?v=384fa3c5"></script>
 <script>
 (function(){
 "use strict";
@@ -1913,7 +1991,67 @@ function personSheet(name){
 }
 
 
-function renderSiteCrewResults(siteName, multipleMatches){
+var _lastSiteMatches = null;
+var _lastSiteMatchMap = {};
+var _lastMatchedPerson = null;
+
+function getSiteMeta(siteName){
+  return (DATA && DATA.site_meta && DATA.site_meta[siteName]) || null;
+}
+
+function buildSiteAddrHtml(siteName){
+  var meta = getSiteMeta(siteName);
+  if(!meta) return '';
+  var addr = (meta.address || '').trim();
+  var notes = [];
+  if(meta.note) notes.push(String(meta.note).trim());
+  if(Array.isArray(meta.auto_notes)){
+    meta.auto_notes.forEach(function(x){
+      var t = String(x || '').trim();
+      if(t && notes.indexOf(t) < 0 && t !== addr) notes.push(t);
+    });
+  }
+  if(!addr && !notes.length) return '';
+  var mapQuery = addr || (meta.aliases && meta.aliases[0]) || '';
+  var mapBtn = mapQuery
+    ? '<a class="ssb-map-btn" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapQuery) + '" target="_blank" rel="noopener">🗺️ 地圖</a>'
+    : '';
+  var txt = addr ? ('📍 ' + esc(addr)) : '';
+  if(notes.length){
+    txt += (txt ? '<span class="ssb-addr-note">· ' + esc(notes.join(' / ')) + '</span>' : ('📝 ' + esc(notes.join(' / '))));
+  }
+  return '<div class="ssb-addr-row"><div class="ssb-addr-txt">' + txt + '</div>' + mapBtn + '</div>';
+}
+
+function normalizeDateToken(tok){
+  var t = String(tok || '').trim().replace(/[年月]/g, '-').replace(/日/g, '');
+  var m;
+  // 2026-12-11 or 2026/12/11
+  m = t.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+  if(m){
+    return m[1] + '-' + String(m[2]).padStart(2,'0') + '-' + String(m[3]).padStart(2,'0');
+  }
+  // 115/12/11 or 115-12-11 (民國年)
+  m = t.match(/^(\d{2,3})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+  if(m){
+    var y = parseInt(m[1], 10);
+    if(y < 200) y += 1911;
+    return y + '-' + String(m[2]).padStart(2,'0') + '-' + String(m[3]).padStart(2,'0');
+  }
+  // 1151211 (7碼民國)
+  m = t.match(/^(\d{3})(\d{2})(\d{2})$/);
+  if(m){
+    return (parseInt(m[1], 10) + 1911) + '-' + m[2] + '-' + m[3];
+  }
+  // 12/11 or 12-11
+  m = t.match(/^(\d{1,2})[\/\-](\d{1,2})$/);
+  if(m){
+    return '-' + String(m[1]).padStart(2,'0') + '-' + String(m[2]).padStart(2,'0');
+  }
+  return null;
+}
+
+function renderSiteCrewResults(siteName, multipleMatches, matchMeta){
   var resBox = document.getElementById('ssbResult');
   if(!resBox) return;
   resBox.hidden = false;
@@ -1928,18 +2066,34 @@ function renderSiteCrewResults(siteName, multipleMatches){
   var allDates = Object.keys(s.daySet).sort();
   var dateRange = allDates.length ? (allDates[0].slice(5).replace('-','/') + ' ～ ' + allDates[allDates.length-1].slice(5).replace('-','/')) : '';
   var ppl = Object.keys(s.people).sort(function(a,b){ return s.people[b] - s.people[a]; });
-  
+
+  var reasonHtml = '';
+  if(matchMeta && ((matchMeta.reasons && matchMeta.reasons.length) || matchMeta.matchedPerson)){
+    var parts = [];
+    if(matchMeta.reasons && matchMeta.reasons.length){
+      matchMeta.reasons.forEach(function(r){
+        parts.push('<span class="ssb-reason-chip">' + esc(r) + '</span>');
+      });
+    }
+    if(matchMeta.matchedPerson){
+      parts.push('<button type="button" class="ssb-person-shortcut" data-p="' + esc(matchMeta.matchedPerson) + '">👤 查看 ' + esc(matchMeta.matchedPerson) + ' 個人檔案</button>');
+    }
+    reasonHtml = '<div class="ssb-match-reason">' + parts.join('') + '</div>';
+  }
+
   var multiHtml = '';
   if(multipleMatches && multipleMatches.length > 1){
     multiHtml = '<div class="ssb-multi-matches">找到 <b>' + multipleMatches.length + '</b> 個相符工地：<div class="ssb-match-pills">'
       + multipleMatches.map(function(sn){
           var cnt = SIDX[sn] ? Object.keys(SIDX[sn].people).length : 0;
           var isCur = (sn === siteName);
-          return '<button class="ssb-match-pill' + (isCur ? ' active' : '') + '" data-site="' + esc(sn) + '">'
+          return '<button class="ssb-match-pill' + (isCur ? ' active' : '') + '" data-site="' + esc(sn) + '" data-keep-multi="1">'
             + esc(sn) + ' (' + cnt + '人)</button>';
         }).join('')
       + '</div></div>';
   }
+
+  var addrHtml = buildSiteAddrHtml(siteName);
 
   var headerHtml = '<div class="ssb-site-header">'
     + '<div class="ssb-site-title-row">'
@@ -1949,6 +2103,7 @@ function renderSiteCrewResults(siteName, multipleMatches){
         + '<button class="ssb-act-btn" data-open-site="' + esc(siteName) + '">📖 陣地詳細檔案</button>'
       + '</div>'
     + '</div>'
+    + addrHtml
     + '<div class="ssb-site-stats">'
       + '<span>去過人員 <b>' + ppl.length + '</b> 位</span>'
       + '<span>進駐 <b>' + days + '</b> 天</span>'
@@ -1992,23 +2147,34 @@ function renderSiteCrewResults(siteName, multipleMatches){
     + '</div>';
   }).join('');
 
-  resBox.innerHTML = multiHtml + headerHtml + '<div class="ssb-worker-list">' + workerCards + '</div>';
+  resBox.innerHTML = reasonHtml + multiHtml + headerHtml + '<div class="ssb-worker-list">' + workerCards + '</div>';
 }
 
-function selectSiteCrew(siteName){
+function selectSiteCrew(siteName, keepMulti){
+  if(keepMulti && _lastSiteMatches && _lastSiteMatches.length > 1){
+    var mMeta = _lastSiteMatchMap[siteName] || null;
+    if(mMeta && _lastMatchedPerson && !mMeta.matchedPerson) mMeta.matchedPerson = _lastMatchedPerson;
+    renderSiteCrewResults(siteName, _lastSiteMatches, mMeta);
+    return;
+  }
+  _lastSiteMatches = null;
+  _lastSiteMatchMap = {};
+  _lastMatchedPerson = null;
   var inp = document.getElementById('siteSearchInput');
   if(inp) inp.value = siteName;
   var clr = document.getElementById('siteSearchClear');
   if(clr) clr.hidden = false;
-  renderSiteCrewResults(siteName, null);
+  renderSiteCrewResults(siteName, null, null);
 }
 
 function copySiteCrew(siteName){
   var s = SIDX[siteName];
   if(!s) return;
+  var meta = getSiteMeta(siteName);
   var ppl = Object.keys(s.people).sort(function(a,b){ return s.people[b] - s.people[a]; });
   var days = Object.keys(s.daySet).length;
   var text = '【可樂工程行 · ' + siteName + ' 去過人員名單】\n'
+    + (meta && meta.address ? ('地址：' + meta.address + '\n') : '')
     + '進駐天數：' + days + ' 天 · 累計人次：' + s.total + ' 人次 · 去過師傅：' + ppl.length + ' 位\n'
     + '-----------------------------------\n';
   ppl.forEach(function(n, i){
@@ -2045,31 +2211,93 @@ function handleSiteSearch(){
 
   if(!val){
     resBox.hidden = false;
-    resBox.innerHTML = '<div style="text-align:center;padding:12px;color:var(--dim2);font-size:12.5px">請輸入工地名稱進行查詢</div>';
+    resBox.innerHTML = '<div style="text-align:center;padding:12px;color:var(--dim2);font-size:12.5px">請輸入工地名、地址路名、師傅名或日期進行查詢</div>';
     return;
   }
 
   var siteNames = Object.keys(SIDX);
-  // 1. Exact match
-  if(SIDX[val]){
-    renderSiteCrewResults(val, null);
-    return;
-  }
+  var tokens = val.split(/[\s\u3000]+/).filter(Boolean);
+  var matchedPerson = (tokens.length === 1 && PIDX[val]) ? val : null;
 
-  // 2. Partial match
-  var matches = siteNames.filter(function(name){
-    return name.toLowerCase().indexOf(val.toLowerCase()) >= 0;
+  var scored = [];
+  siteNames.forEach(function(name){
+    var s = SIDX[name];
+    var nameLow = name.toLowerCase();
+    var meta = getSiteMeta(name) || {};
+    var metaParts = [];
+    if(meta.address) metaParts.push(String(meta.address));
+    if(meta.note) metaParts.push(String(meta.note));
+    if(Array.isArray(meta.aliases)) meta.aliases.forEach(function(a){ if(a) metaParts.push(String(a)); });
+    if(Array.isArray(meta.auto_notes)) meta.auto_notes.forEach(function(a){ if(a) metaParts.push(String(a)); });
+    var metaTextLow = metaParts.join(' ').toLowerCase();
+    var peopleNames = Object.keys(s.people || {});
+    var dateKeys = Object.keys(s.daySet || {}).sort();
+    var lastDate = dateKeys.length ? dateKeys[dateKeys.length - 1] : '';
+
+    var totalScore = 0;
+    var reasons = [];
+    var allHit = true;
+
+    for(var i = 0; i < tokens.length; i++){
+      var tok = tokens[i];
+      var tokLow = tok.toLowerCase();
+      var dateNorm = normalizeDateToken(tok);
+      var tokScore = 0;
+
+      if(nameLow === tokLow){
+        tokScore += 100;
+      } else if(nameLow.indexOf(tokLow) >= 0){
+        tokScore += 60;
+      }
+
+      if(metaTextLow && metaTextLow.indexOf(tokLow) >= 0){
+        tokScore += 50;
+        if(reasons.indexOf('📍 命中地址/備註') < 0) reasons.push('📍 命中地址/備註');
+      }
+
+      var hitCrew = peopleNames.some(function(pn){ return pn.toLowerCase().indexOf(tokLow) >= 0; });
+      if(hitCrew){
+        tokScore += 35;
+        if(reasons.indexOf('👷 命中師傅') < 0) reasons.push('👷 命中師傅');
+      }
+
+      if(dateNorm){
+        var hitDate = dateKeys.some(function(dk){ return dk.indexOf(dateNorm) >= 0; });
+        if(hitDate){
+          tokScore += 30;
+          if(reasons.indexOf('📅 命中日期') < 0) reasons.push('📅 命中日期');
+        }
+      }
+
+      if(tokScore === 0){
+        allHit = false;
+        break;
+      }
+      totalScore += tokScore;
+    }
+
+    if(allHit){
+      scored.push({ name: name, score: totalScore, lastDate: lastDate, reasons: reasons });
+    }
   });
 
-  if(matches.length === 0){
+  scored.sort(function(a, b){
+    if(b.score !== a.score) return b.score - a.score;
+    return b.lastDate.localeCompare(a.lastDate);
+  });
+
+  if(scored.length === 0){
+    _lastSiteMatches = null;
+    _lastSiteMatchMap = {};
+    _lastMatchedPerson = null;
     var topSites = siteNames.slice().sort(function(a,b){
       return Object.keys(SIDX[b].daySet).length - Object.keys(SIDX[a].daySet).length;
     }).slice(0, 10);
 
     resBox.hidden = false;
     resBox.innerHTML = '<div style="text-align:center;padding:16px 8px;color:var(--dim)">'
-      + '<div style="font-size:14px;color:#e2705c;font-weight:700;margin-bottom:6px">查無符合「' + esc(val) + '」的工地</div>'
-      + '<div style="font-size:12px;color:var(--dim2);margin-bottom:10px">請檢查輸入，或直接點選歷史工地查看：</div>'
+      + '<div style="font-size:14px;color:#e2705c;font-weight:700;margin-bottom:6px">查無符合「' + esc(val) + '」的工地、地址、師傅或日期</div>'
+      + '<div style="font-size:12px;color:var(--dim2);margin-bottom:10px">請嘗試改搜路名、派過的師傅名，或直接點選歷史工地：</div>'
       + '<div class="ssb-match-pills" style="justify-content:center">'
       + topSites.map(function(sn){
           return '<button class="ssb-match-pill" data-site="' + esc(sn) + '">' + esc(sn) + '</button>';
@@ -2078,11 +2306,19 @@ function handleSiteSearch(){
     return;
   }
 
-  if(matches.length === 1){
-    renderSiteCrewResults(matches[0], null);
-  }else{
-    renderSiteCrewResults(matches[0], matches);
-  }
+  _lastSiteMatches = scored.map(function(x){ return x.name; });
+  _lastSiteMatchMap = {};
+  scored.forEach(function(x){
+    _lastSiteMatchMap[x.name] = { reasons: x.reasons, matchedPerson: matchedPerson };
+  });
+  _lastMatchedPerson = matchedPerson;
+
+  var first = scored[0];
+  renderSiteCrewResults(
+    first.name,
+    scored.length > 1 ? _lastSiteMatches : null,
+    { reasons: first.reasons, matchedPerson: matchedPerson }
+  );
 }
 
 function siteSheet(siteName){
@@ -2097,7 +2333,7 @@ function siteSheet(siteName){
   document.getElementById('shSub').textContent='進駐 '+days+' 天 · 本月 '+mDays+' 天 · '+ppl.length+' 位師傅'
     +(ns?' · 常態 '+ns.avg.toFixed(1)+' 人':'');
 
-  var h='<div class="kv">'
+  var h=buildSiteAddrHtml(siteName)+'<div class="kv"'+(getSiteMeta(siteName)?' style="margin-top:8px"':'')+'>'
     +'<div class="kvi"><div class="kv1 num">'+days+'</div><div class="kv2">進駐天數</div></div>'
     +'<div class="kvi"><div class="kv1 num">'+s.total+'</div><div class="kv2">累計人次</div></div></div>';
 
@@ -2277,7 +2513,7 @@ function bind(){
       }
       var sitePill = e.target.closest('.ssb-match-pill[data-site]');
       if(sitePill){
-        selectSiteCrew(sitePill.getAttribute('data-site'));
+        selectSiteCrew(sitePill.getAttribute('data-site'), sitePill.getAttribute('data-keep-multi') === '1');
         return;
       }
       var pCard = e.target.closest('[data-p]');
@@ -2351,7 +2587,9 @@ function boot(data){
   var sList = document.getElementById('siteSearchList');
   if(sList){
     sList.innerHTML = Object.keys(SIDX).sort().map(function(name){
-      return '<option value="' + esc(name) + '">';
+      var meta = getSiteMeta(name);
+      var hint = (meta && meta.address) ? ('📍 ' + esc(meta.address)) : '';
+      return '<option value="' + esc(name) + '">' + hint + '</option>';
     }).join('');
   }
   var sTags = document.getElementById('ssbQuickTags');
